@@ -36,6 +36,8 @@ from tkinter import ttk
 from tkinter import messagebox
 from monitor import monitor
 from EDMCLogging import get_main_logger
+if sys.platform == "linux":
+    import distro
 
 
 def get_sys_report(active_config: config.AbstractConfig) -> str:
@@ -83,11 +85,17 @@ def get_sys_report(active_config: config.AbstractConfig) -> str:
 
     journal_lock = JournalLock()
     lockable = journal_lock.open_journal_dir_lockfile()
+    os = f"{plt.system} {plt.release}"
+    os_version = plt.version
+
+    if sys.platform == "linux":
+        os = distro.name(pretty=True)
+        os_version = plt.release
 
     report = f"EDMC Version: \n - {appversion()}\n\n"
     report += "OS Details:\n"
-    report += f"- Operating System: {plt.system} {plt.release}\n"
-    report += f"- Version: {plt.version}\n"
+    report += f"- Operating System: {os}\n"
+    report += f"- Version: {os_version}\n"
     report += f"- Machine: {plt.machine}\n"
     report += f"- Python Version: {platform.python_version()}\n"
     report += "\nEnvironment Details\n"

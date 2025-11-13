@@ -6,3 +6,4 @@ semantic-version==2.10.0
 # For manipulating folder permissions and the like.
 pywin32==310; sys_platform == 'win32'
 psutil==7.1.0
+distro==1.9.0; sys_platform == 'linux'
