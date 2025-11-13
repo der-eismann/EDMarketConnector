@@ -630,16 +630,17 @@ class AppWindow:
         self.help_menu.add_command(command=lambda: prefs.help_open_system_profiler(self))  # Open System Profiler
 
         self.menubar.add_cascade(menu=self.help_menu)
-        if sys.platform == 'win32':
-            # Must be added after at least one "real" menu entry
-            self.always_ontop = tk.BooleanVar(value=bool(config.get_int('always_ontop')))
-            self.system_menu = tk.Menu(self.menubar, name='system', tearoff=tk.FALSE)
-            self.system_menu.add_separator()
-            # LANG: Appearance - Label for checkbox to select if application always on top
-            self.system_menu.add_checkbutton(label=tr.tl('Always on top'),
-                                             variable=self.always_ontop,
-                                             command=self.ontop_changed)  # Appearance setting
-            self.menubar.add_cascade(menu=self.system_menu)
+
+        # Must be added after at least one "real" menu entry
+        self.always_ontop = tk.BooleanVar(value=bool(config.get_int('always_ontop')))
+        self.system_menu = tk.Menu(self.menubar, name='system', tearoff=tk.FALSE)
+        self.system_menu.add_separator()
+        # LANG: Appearance - Label for checkbox to select if application always on top
+        self.system_menu.add_checkbutton(label=tr.tl('Always on top'),
+                                            variable=self.always_ontop,
+                                            command=self.ontop_changed)  # Appearance setting
+        self.menubar.add_cascade(menu=self.system_menu)
+
         self.w.bind('<Control-c>', self.copy)
 
         # Bind to the Default theme minimise button
@@ -1696,11 +1697,10 @@ class AppWindow:
                 tk.NORMAL or tk.DISABLED
             )
 
-    if sys.platform == 'win32':
-        def ontop_changed(self, event=None) -> None:
-            """Set main window 'on top' state as appropriate."""
-            config.set('always_ontop', self.always_ontop.get())
-            self.w.wm_attributes('-topmost', self.always_ontop.get())
+    def ontop_changed(self, event=None) -> None:
+        """Set main window 'on top' state as appropriate."""
+        config.set('always_ontop', self.always_ontop.get())
+        self.w.wm_attributes('-topmost', self.always_ontop.get())
 
     def copy(self, event=None) -> None:
         """Copy system, and possible station, name to clipboard."""
